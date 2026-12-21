@@ -7,20 +7,20 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Início | Elias Mafra</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body data-kind="projeto">
-<header><a id="logo" href="index.html" aria-label="Início">EM</a><div id="icons"></div>
+<header><a id="logo" href="index.html" aria-label="Início"><img src="foto.jpg" alt="Foto de Elias Mafra" width="48" height="48"></a><div id="icons"></div>
 <button id="menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><nav><a href="index.html" aria-current="page">Início</a><a href="projetos.html">Projetos</a><a href="badges.html">Badges AWS</a><a href="fotos.html">Fotos</a><a href="contato.html">Contato</a></nav></header>
 <main>
-<div class="hero"><div><h1 id="name">Elias Mafra</h1><p id="headline">☁️ DevOps (AWS) | Dev Full Stack
+<div class="hero"><div><h1 id="name">Elias Mafra</h1><p class="typing" aria-hidden="true">Sou <span id="typed">DevOps</span></p><p id="headline">☁️ DevOps (AWS) | Dev Full Stack
 🎓 Téc. Dev. de Sistemas &amp; Graduando em ADS
 🏆 Em busca do ouro: WorldSkills Cloud Computing
 💻 C# | PHP | JS | CRUD &amp; MVC</p><p class="row"><a class="btn main" href="projetos.html">Ver projetos</a><a class="btn" href="contato.html">Falar comigo</a></p></div>
 <div class="orbit"><div class="ring"><b style="--a:0deg"><span>AWS</span></b><b style="--a:72deg"><span>C#</span></b><b style="--a:144deg"><span>PHP</span></b><b style="--a:216deg"><span>JS</span></b><b style="--a:288deg"><span>SQL</span></b></div><button id="medal" aria-label="Comemorar">🏆</button></div></div>
-<section><h2>Sobre mim</h2><p id="about">Estudante de tecnologia focado em nuvem e desenvolvimento web.</p><div class="row" id="skills"></div></section>
+<section><h2>Sobre mim</h2><p id="about">Estudante de tecnologia focado em nuvem e desenvolvimento web.</p><div class="row" id="skills"></div><div class="about"><article><b>☁️</b><h3>Nuvem e DevOps</h3><p>Gosto de entender o caminho completo: do código na minha máquina até o serviço rodando na AWS, com automação, segurança e atenção aos custos.</p></article><article><b>💻</b><h3>Desenvolvimento Full Stack</h3><p>Trabalho com C#, PHP e JavaScript, construindo sistemas com CRUD e arquitetura MVC, do banco de dados à tela.</p></article><article><b>🎓</b><h3>Formação</h3><p>Sou Técnico em Desenvolvimento de Sistemas e estou graduando em Análise e Desenvolvimento de Sistemas.</p></article><article><b>🎯</b><h3>O que me move</h3><p>Aprender fazendo. Cada projeto publicado aqui é um passo a mais, e a WorldSkills é o desafio que puxa o meu nível para cima.</p></article></div></section>
 <section><h2>Rumo ao ouro na WorldSkills</h2><p>Estou me preparando para a modalidade Cloud Computing.</p>
-<ol class="road"><li><b>🧱</b><strong>Fundamentos</strong>Redes, Linux e serviços da AWS.</li><li><b>🏗️</b><strong>Arquitetura</strong>Ambientes escaláveis, disponíveis e econômicos.</li><li><b>🛠️</b><strong>Pressão real</strong>Automação, segurança e falhas contra o relógio.</li><li><b>🥇</b><strong>Ouro</strong>O objetivo que guia todo o treino.</li></ol></section></main>
+<div class="stage" id="stage"><p id="say" role="status">Vem comigo nessa subida! 👇</p><button type="button" class="step" style="--n:0" data-say="Comecei pela base: redes, Linux e os serviços da AWS!"><b>🧱</b><span>Fundamentos</span></button><button type="button" class="step" style="--n:1" data-say="Agora monto ambientes escaláveis, disponíveis e econômicos."><b>🏗️</b><span>Arquitetura</span></button><button type="button" class="step" style="--n:2" data-say="Automação, segurança e falhas para resolver contra o relógio!"><b>🛠️</b><span>Pressão real</span></button><button type="button" class="step" style="--n:3" data-say="É este o objetivo que guia todo o meu treino!"><b>🥇</b><span>Ouro</span></button><div id="climber"><svg viewBox="0 0 60 90" aria-hidden="true"><g stroke="#071225" stroke-width="6" stroke-linecap="round" fill="none"><path class="leg" d="M26 62 20 86"/><path class="leg two" d="M34 62 40 86"/><path class="arm" d="M20 42 8 56"/><path class="arm two" d="M40 42 52 56"/></g><rect x="19" y="36" width="22" height="30" rx="9" fill="#1463ff"/><circle cx="30" cy="20" r="16" fill="#d99a6c"/><path d="M14 18Q16 1 32 3T46 18Q38 9 14 18" fill="#23160f"/><g stroke="#071225" stroke-width="1.6" fill="none"><rect x="19" y="17" width="9" height="7" rx="2"/><rect x="32" y="17" width="9" height="7" rx="2"/><path d="M28 19h4M25 29q5 3 10 0"/></g><path d="M27 34h6l-3 3z" fill="#23160f"/></svg></div></div><p><button type="button" class="btn main" id="again">Subir de novo</button></p></section></main>
 <div id="bar" class="row" hidden><button class="btn main" id="add">Adicionar item</button><button class="btn" id="edit">Editar perfil</button><button class="btn" id="out">Sair</button></div>
 
 <dialog id="login"><form id="loginForm"><label>Seu e-mail de administrador<input name="email" type="email" required autocomplete="email"></label>
@@ -48,7 +48,7 @@
 <div class="row"><button class="btn main">Salvar perfil</button><button type="button" class="btn close">Cancelar</button></div></form></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
-<script src="app.js?v=3"></script>
-<script src="fx.js?v=3"></script>
+<script src="app.js?v=5"></script>
+<script src="fx.js?v=5"></script>
 </body>
 </html>

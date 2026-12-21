@@ -57,3 +57,35 @@ input,textarea,select{width:100%;margin-top:.3rem;padding:.6rem;background:var(-
 @media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr);text-align:center}.hero .row{justify-content:center}.orbit{width:min(85vw,22rem)}}
 @media(max-width:420px){header{padding-inline:3vw;gap:0}#icons{gap:0}#icons a,#menu{width:2.3rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.talk{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:start}
+.box,.letter{background:#fff;border:1px solid var(--line);border-radius:1.6rem;padding:2rem;box-shadow:0 24px 50px -32px #0b3a99}
+.box h2{font-size:1.4rem}.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.2rem}
+.chips label{margin:0;position:relative}.chips input{position:absolute;opacity:0;width:1px}
+.chips span{display:block;cursor:pointer;border:1px solid var(--line);border-radius:99px;padding:.5rem 1rem;transition:.25s}
+.chips input:checked+span{background:var(--blue);color:#fff;transform:scale(1.06)}
+.chips input:focus-visible+span{outline:3px solid var(--sky)}
+.letter{position:relative;border-top:8px solid var(--blue);min-height:18rem;rotate:2deg;overflow-wrap:anywhere}
+.letter strong{display:block;font-size:1.3rem;margin-bottom:1rem}.letter p{white-space:pre-line;color:var(--mute);margin-bottom:1rem}
+#plane{position:absolute;right:1.2rem;top:-1.6rem;font-size:2.6rem;animation:bob 3s ease-in-out infinite alternate}
+@media(max-width:800px){.talk{grid-template-columns:minmax(0,1fr)}.box,.letter{padding:1.3rem}.letter{rotate:none}}
+#logo{overflow:hidden;border-radius:50%;width:3rem;height:3rem;padding:2px;background:linear-gradient(135deg,var(--blue),var(--sky));transition:.3s}
+#logo:hover{transform:scale(1.12) rotate(-6deg)}#logo img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.typing{font-size:1.5rem;font-weight:800;margin-top:.6rem}.typing span{color:var(--blue);border-right:3px solid var(--blue);padding-right:3px}
+#skills span{background:var(--blue);color:#fff;border-radius:99px;padding:.4rem 1.1rem;font-weight:500;animation:hop 3s ease-in-out infinite}
+#skills span:nth-child(even){background:var(--ink);animation-delay:-1.5s}
+@keyframes hop{50%{translate:0 -6px}}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin-top:2rem}
+.about article{background:#fff;border:1px solid var(--line);border-radius:1.2rem;padding:1.4rem;transition:.3s}
+.about article:hover{transform:translateY(-8px);border-color:var(--blue);box-shadow:0 24px 40px -26px #1463ff}
+.about b{display:inline-block;font-size:2.2rem;animation:hop 2.5s ease-in-out infinite}
+.stage{position:relative;height:30rem;margin:1.5rem 0;border:1px solid var(--line);border-radius:1.6rem;background:linear-gradient(#dcecff,#fff);overflow:hidden}
+#say{position:absolute;top:1rem;left:1rem;right:1rem;z-index:2;background:#fff;border:2px solid var(--blue);border-radius:1.2rem;padding:.8rem 1.2rem;font-weight:500;text-align:center}
+.step{position:absolute;bottom:0;left:calc(var(--n)*25%);width:25%;height:calc(4.5rem + var(--n)*3.5rem);display:flex;flex-direction:column;align-items:center;gap:.2rem;padding-top:.6rem;border:0;border-radius:.8rem .8rem 0 0;background:var(--blue);color:#fff;font:500 .85rem Sora,sans-serif;cursor:pointer}
+.step:nth-of-type(even){background:#0d4fd6}.step:nth-of-type(4){background:#f5b70a;color:var(--ink)}.step b{font-size:1.6rem}
+#climber{position:absolute;left:12.5%;bottom:4.5rem;width:4.5rem;translate:-50%;transition:left .9s linear,bottom .9s cubic-bezier(.3,1.9,.5,1);pointer-events:none}
+#climber svg{width:100%;height:auto;stroke:none;display:block}
+.leg,.arm{transform-box:fill-box;transform-origin:top}
+.walking .leg{animation:swing .3s infinite alternate}.walking .two{animation-delay:-.3s}
+.win svg{animation:hop .5s infinite}.win .arm{d:path("M20 42 6 26")}.win .arm.two{d:path("M40 42 54 26")}
+@keyframes swing{from{rotate:25deg}to{rotate:-25deg}}
+@media(max-width:600px){.step span{font-size:.65rem}#climber{width:3.5rem}#say{font-size:.85rem}}

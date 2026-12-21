@@ -7,12 +7,15 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Contato | Elias Mafra</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body data-kind="projeto">
-<header><a id="logo" href="index.html" aria-label="Início">EM</a><div id="icons"></div>
+<header><a id="logo" href="index.html" aria-label="Início"><img src="foto.jpg" alt="Foto de Elias Mafra" width="48" height="48"></a><div id="icons"></div>
 <button id="menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><nav><a href="index.html">Início</a><a href="projetos.html">Projetos</a><a href="badges.html">Badges AWS</a><a href="fotos.html">Fotos</a><a href="contato.html" aria-current="page">Contato</a></nav></header>
-<main><div class="banner"><h1>Vamos conversar</h1><p>Me chame em qualquer uma das redes.</p></div><div class="row" id="social"></div></main>
+<main><div class="banner"><h1>Vamos conversar</h1><p>Escolha o assunto, escreva e envie direto para o meu e-mail.</p></div><form class="talk" id="talk"><div class="box"><h2>Sobre o que vamos falar?</h2><div class="chips"><label><input type="radio" name="subject" value="Oportunidade" checked><span>💼 Oportunidade</span></label><label><input type="radio" name="subject" value="Projeto"><span>🚀 Projeto</span></label><label><input type="radio" name="subject" value="WorldSkills"><span>🏆 WorldSkills</span></label><label><input type="radio" name="subject" value="Só um oi"><span>👋 Só um oi</span></label></div>
+<label>Seu nome<input name="who" maxlength="60" required></label><label>Sua mensagem<textarea name="text" rows="5" maxlength="800" required></textarea></label>
+<div class="row"><button class="btn main" value="app">Enviar pelo app de e-mail</button><button class="btn" value="gmail">Enviar pelo Gmail</button><button class="btn" type="button" id="copy">Copiar meu e-mail</button></div><p id="talkMsg" role="status"></p></div>
+<div class="letter" aria-hidden="true"><b id="plane">✈️</b><strong id="pSubject"></strong><p id="pText"></p><span id="pWho"></span></div></form></main>
 <div id="bar" class="row" hidden><button class="btn main" id="add">Adicionar item</button><button class="btn" id="edit">Editar perfil</button><button class="btn" id="out">Sair</button></div>
 
 <dialog id="login"><form id="loginForm"><label>Seu e-mail de administrador<input name="email" type="email" required autocomplete="email"></label>
@@ -40,7 +43,7 @@
 <div class="row"><button class="btn main">Salvar perfil</button><button type="button" class="btn close">Cancelar</button></div></form></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
-<script src="app.js?v=3"></script>
-<script src="fx.js?v=3"></script>
+<script src="app.js?v=5"></script>
+<script src="fx.js?v=5"></script>
 </body>
 </html>
