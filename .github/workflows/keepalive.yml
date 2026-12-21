@@ -1,4 +1,3 @@
-# Salve no repositório como .github/workflows/keepalive.yml
 name: manter-supabase-ativo
 on:
   schedule: [{ cron: '0 12 */3 * *' }]
@@ -8,4 +7,5 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - run: curl --fail "https://lvdqyuzvoenzvrsjinqa.supabase.co/rest/v1/profile?select=id" -H "apikey: sb_publishable_FNSeCsYKOgcZfA2sw6FQDg_31MS0a5-"
+      - run: |
+          curl --fail "https://lvdqyuzvoenzvrsjinqa.supabase.co/rest/v1/profile?select=id" -H "apikey: sb_publishable_FNSeCsYKOgcZfA2sw6FQDg_31MS0a5-"
