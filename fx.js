@@ -60,32 +60,37 @@ if (talk) {
   };
 }
 
-// Bonequinho que sobe a escada até o ouro
+// Bonequinho que sobe a escada em looping
 const stage = document.getElementById('stage');
 if (stage) {
   const steps = [...stage.querySelectorAll('.step')], man = document.getElementById('climber');
   let at = 0, timer, landing;
   const go = i => {
     at = i;
+    clearTimeout(timer); clearTimeout(landing);
     man.classList.remove('win'); man.classList.add('walking');
     man.style.left = 12.5 + i * 25 + '%';
     man.style.bottom = 4.5 + i * 3.5 + 'rem';
+    steps.forEach((s, k) => s.classList.toggle('lit', k <= i));
     document.getElementById('say').textContent = steps[i].dataset.say;
-    clearTimeout(landing);
     landing = setTimeout(() => {
       man.classList.remove('walking');
-      if (i === 3) { man.classList.add('win'); medal.onclick({ currentTarget: man }); }
+      if (i === 3) { man.classList.add('win'); const r = stage.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) medal.onclick({ currentTarget: man }); }
     }, 900);
+    timer = setTimeout(() => go((i + 1) % 4), i === 3 ? 4500 : 3000);
   };
-  const play = () => {
-    clearInterval(timer); go(0);
-    timer = setInterval(() => at < 3 ? go(at + 1) : clearInterval(timer), 3000);
-  };
-  steps.forEach((s, i) => s.onclick = () => { clearInterval(timer); go(i); });
-  document.getElementById('again').onclick = play;
-  const watch = new IntersectionObserver(([e]) => { if (e.isIntersecting) { play(); watch.disconnect(); } }, { threshold: .6 });
-  watch.observe(stage);
+  steps.forEach((s, i) => s.onclick = () => go(i));
+  go(0);
 }
+
+// Menu: botão que vira X e painel alinhado aos ícones
+const button = document.getElementById('menu'), panel = document.querySelector('header nav');
+button.innerHTML = '<i></i><i></i><i></i>';
+button.addEventListener('click', () => {
+  const right = button.getBoundingClientRect().right, left = document.getElementById('icons').getBoundingClientRect().left;
+  panel.style.right = document.documentElement.clientWidth - right + 'px';
+  panel.style.width = Math.max(right - left, 200) + 'px';
+});
 
 // Texto que se digita sozinho
 const typed = document.getElementById('typed');
