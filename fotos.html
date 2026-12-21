@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src https://*.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Fotos | Elias Mafra</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body data-kind="foto">
+<header><a id="logo" href="index.html" aria-label="Início">EM</a><div id="icons"></div>
+<button id="menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><nav><a href="index.html">Início</a><a href="projetos.html">Projetos</a><a href="badges.html">Badges AWS</a><a href="fotos.html" aria-current="page">Fotos</a><a href="contato.html">Contato</a></nav></header>
+<main><div class="banner"><h1>Fotos</h1><p>Projetos e momentos de que participei.</p></div><div class="grid" id="foto"></div></main>
+<div id="bar" class="row" hidden><button class="btn main" id="add">Adicionar item</button><button class="btn" id="edit">Editar perfil</button><button class="btn" id="out">Sair</button></div>
+
+<dialog id="login"><form id="loginForm"><label>Seu e-mail de administrador<input name="email" type="email" required autocomplete="email"></label>
+<div class="row"><button class="btn main">Enviar link de acesso</button><button type="button" class="btn close">Fechar</button></div><p id="loginMsg" role="status"></p></form></dialog>
+
+<dialog id="itemDlg"><form id="itemForm">
+<label>Tipo<select name="kind"><option value="projeto">Projeto</option><option value="badge">Badge AWS</option><option value="foto">Foto de participação</option></select></label>
+<label>Título<input name="title" required maxlength="80"></label>
+<label>Descrição<textarea name="description" rows="4" maxlength="600"></textarea></label>
+<label>Link (https://)<input name="link" type="url" pattern="https://.*"></label>
+<label>Imagem (JPG, PNG ou WebP, até 2 MB)<input name="file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label>Ordem (menor aparece primeiro)<input name="position" type="number" value="0"></label>
+<div class="row"><button class="btn main">Salvar item</button><button type="button" class="btn close">Cancelar</button></div></form></dialog>
+
+<dialog id="profileDlg"><form id="profileForm">
+<label>Nome<input name="name" required maxlength="60"></label>
+<label>Apresentação (competências)<textarea name="headline" rows="5" maxlength="400"></textarea></label>
+<label>Sobre mim<textarea name="about" rows="5" maxlength="1500"></textarea></label>
+<label>Tecnologias (separadas por vírgula)<input name="skills" maxlength="300"></label>
+<label>GitHub<input name="github" type="url"></label>
+<label>LinkedIn<input name="linkedin" type="url"></label>
+<label>Instagram<input name="instagram" type="url"></label>
+<label>Credly<input name="credly" type="url"></label>
+<label>E-mail público<input name="email" type="email"></label>
+<div class="row"><button class="btn main">Salvar perfil</button><button type="button" class="btn close">Cancelar</button></div></form></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+<script src="app.js?v=3"></script>
+<script src="fx.js?v=3"></script>
+</body>
+</html>

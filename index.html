@@ -5,101 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src https://*.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Portfólio | DevOps AWS e Full Stack</title>
-<meta name="description" content="Projetos, badges AWS e trajetória em DevOps e desenvolvimento Full Stack.">
-<meta property="og:title" content="Portfólio | DevOps AWS e Full Stack">
-<meta property="og:description" content="Projetos, badges AWS e trajetória.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'><text y='8' font-size='8'>☁️</text></svg>">
+<title>Início | Elias Mafra</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--ink:#071225;--blue:#1463ff;--sky:#38bdf8;--gold:#f5b70a;--mute:#4a5873;--line:#dbe5f7;--soft:#f3f7ff}
-*{box-sizing:border-box;margin:0}
-body{background:#fff;color:var(--ink);font:300 16px/1.7 Sora,system-ui,sans-serif;overflow-x:hidden}
-a{color:var(--blue)}img{max-width:100%;display:block}
-:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
-[hidden],canvas{display:none!important}
-header{position:fixed;inset:0 0 auto;z-index:8;display:flex;align-items:center;gap:8px;padding:12px 5vw;background:#ffffffe6;backdrop-filter:blur(12px)}
-#home{margin-right:auto;text-decoration:none;font-weight:800;color:var(--ink);display:flex;gap:8px}
-body[data-page=inicio] #brand{visibility:hidden}
-#icons{display:flex;gap:4px}
-#icons a,#menu{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:0;background:none;color:var(--ink);cursor:pointer;transition:.25s}
-#icons a:hover,#menu:hover{background:var(--blue);color:#fff;transform:translateY(-3px)}
-svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-nav{position:fixed;top:0;right:0;width:min(320px,85vw);height:100dvh;padding:90px 24px;display:flex;flex-direction:column;gap:8px;background:var(--ink);transform:translateX(105%);visibility:hidden;transition:.4s;z-index:-1}
-nav.open{transform:none;visibility:visible}
-nav a{color:#fff;text-decoration:none;font-size:1.3rem;font-weight:500;padding:10px 16px;border-radius:12px;transition:.25s}
-nav a:hover,nav a[aria-current]{background:var(--blue);padding-left:26px}
-#menu[aria-expanded=true]{background:var(--blue);color:#fff}
-main{min-height:100svh;padding:90px 6vw 60px;max-width:1250px;margin:auto}
-.js .page{display:none}.js .page.active{display:block;animation:in .6s both}
-@keyframes in{from{opacity:0;transform:translateY(30px)}}
-h1{font-size:clamp(2.8rem,8vw,6rem);line-height:1.05;letter-spacing:-.035em;font-weight:800}
-h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1.2;font-weight:800;margin:20px 0 24px}
-.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;min-height:80svh}
-#headline{white-space:pre-line;color:var(--mute);font-weight:500;margin:20px 0}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-.btn{font:500 .95rem Sora,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:99px;padding:10px 20px;text-decoration:none;cursor:pointer;transition:.25s}
-.btn:hover{border-color:var(--blue);transform:translateY(-3px)}.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
-.orbit{position:relative;width:min(100%,440px);aspect-ratio:1;margin:auto;container-type:inline-size}
-.ring{position:absolute;inset:0;border:2px dashed var(--line);border-radius:50%;animation:spin 26s linear infinite}
-.ring b{position:absolute;top:50%;left:50%;width:74px;height:74px;margin:-37px;transform:rotate(var(--a)) translate(48cqw) rotate(calc(-1*var(--a)))}
-.ring span{display:grid;place-items:center;height:100%;border-radius:50%;background:#fff;box-shadow:0 10px 30px -8px #1463ff88;animation:spin 26s linear infinite reverse;font-size:.9rem}
-@keyframes spin{to{rotate:360deg}}
-#medal{position:absolute;inset:24%;border-radius:50%;border:10px solid #ffe27a;background:radial-gradient(circle at 35% 30%,#fff3b0,var(--gold) 60%,#b77f00);font-size:18cqw;cursor:pointer;box-shadow:0 24px 50px -16px #b77f00;animation:flip 5s ease-in-out infinite}
-@keyframes flip{0%,70%{transform:rotateY(0) translateY(0)}35%{transform:translateY(-14px)}100%{transform:rotateY(360deg)}}
-.cloud{position:fixed;z-index:-1;left:-200px;top:var(--t);width:160px;height:50px;border-radius:50px;background:#e4efff;animation:fly var(--d) linear infinite;animation-delay:var(--w)}
-.cloud::before{content:"";position:absolute;width:80px;height:80px;border-radius:50%;background:inherit;left:35px;top:-38px}
-@keyframes fly{to{translate:calc(100vw + 400px)}}
-.road{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;align-items:end;margin-top:30px}
-.road li{background:var(--soft);border-radius:20px;padding:22px;border-bottom:6px solid var(--blue);transition:.3s}
-.road li:nth-child(2){padding-bottom:50px}.road li:nth-child(3){padding-bottom:78px}.road li:nth-child(4){padding-bottom:106px;border-color:var(--gold);background:#fff8df}
-.road li:hover{transform:translateY(-10px) rotate(-1deg)}.road strong{display:block;font-size:1.15rem}
-#about{white-space:pre-line;max-width:70ch;color:var(--mute);margin-bottom:24px}
-#skills span{background:var(--soft);color:var(--blue);font-weight:500;border-radius:99px;padding:6px 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px;align-items:start}
-.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -28px #0b3a9966;opacity:0;transition:opacity .6s,transform .25s}
-.card.show{opacity:1;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
-.card img{width:100%;aspect-ratio:16/10;object-fit:cover}.card div{padding:18px}.card p{white-space:pre-line;color:var(--mute);margin-bottom:10px}
-#badge{grid-template-columns:repeat(auto-fill,minmax(150px,180px))}
-#badge .card{text-align:center}#badge img{width:110px;aspect-ratio:1;object-fit:contain;margin:14px auto 0}
-#badge div{padding:10px}#badge h3{font-size:.85rem;line-height:1.4}#badge p{font-size:.75rem}#badge p:empty{display:none}
-#badge .btn{font-size:.75rem;padding:6px 12px}#badge .row{justify-content:center;gap:6px}
-.empty{color:var(--mute);grid-column:1/-1}
-#bar{position:fixed;right:12px;bottom:12px;left:12px;justify-content:center;z-index:6}
-dialog{margin:auto;width:min(94vw,480px);max-height:90vh;border:1px solid var(--line);border-radius:20px;padding:24px;color:var(--ink)}
-dialog::backdrop{background:#07122599}
-label{display:block;margin-bottom:12px;font-size:.85rem}
-input,textarea,select{width:100%;margin-top:4px;padding:10px;background:var(--soft);border:1px solid var(--line);border-radius:10px;font:inherit}
-@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr);text-align:center}.hero .row{justify-content:center}.orbit{width:min(78vw,360px);margin-top:30px}.road li{padding:22px!important}main{padding-inline:5vw}}
-@media(max-width:420px){header{padding-inline:3vw}#brand{display:none}#icons a,#menu{width:36px}}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.cloud{display:none}}
-</style>
+<link rel="stylesheet" href="style.css?v=3">
 </head>
-<body data-page="inicio">
-<i class="cloud" style="--t:18%;--d:40s;--w:-8s"></i><i class="cloud" style="--t:52%;--d:55s;--w:-30s"></i><i class="cloud" style="--t:82%;--d:48s;--w:-2s"></i>
-<header><a id="home" href="#inicio" aria-label="Início">☁️ <span id="brand">Meu portfólio</span></a><div id="icons"></div>
-<button id="menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-<nav><a href="#inicio">Início</a><a href="#projetos">Projetos</a><a href="#badges">Badges AWS</a><a href="#fotos">Fotos</a><a href="#contato">Contato</a></nav></header>
-<canvas id="net"></canvas>
+<body data-kind="projeto">
+<header><a id="logo" href="index.html" aria-label="Início">EM</a><div id="icons"></div>
+<button id="menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><nav><a href="index.html" aria-current="page">Início</a><a href="projetos.html">Projetos</a><a href="badges.html">Badges AWS</a><a href="fotos.html">Fotos</a><a href="contato.html">Contato</a></nav></header>
 <main>
-<section class="page active" id="inicio">
-<div class="hero"><div><h1 id="name">Seu Nome</h1><p id="headline">☁️ DevOps (AWS) | Dev Full Stack
+<div class="hero"><div><h1 id="name">Elias Mafra</h1><p id="headline">☁️ DevOps (AWS) | Dev Full Stack
 🎓 Téc. Dev. de Sistemas &amp; Graduando em ADS
 🏆 Em busca do ouro: WorldSkills Cloud Computing
-💻 C# | PHP | JS | CRUD &amp; MVC</p><p class="row"><a class="btn main" href="#projetos">Ver projetos</a><a class="btn" href="#contato">Falar comigo</a></p></div>
-<div class="orbit"><div class="ring"><b style="--a:0deg"><span>AWS</span></b><b style="--a:72deg"><span>C#</span></b><b style="--a:144deg"><span>PHP</span></b><b style="--a:216deg"><span>JS</span></b><b style="--a:288deg"><span>☁️</span></b></div><button id="medal" aria-label="Comemorar">🏆</button></div></div>
-<h2>Sobre mim</h2><p id="about">Sou estudante de tecnologia, apaixonado por nuvem e desenvolvimento web.</p><div class="row" id="skills"></div>
-<h2>Rumo ao ouro na WorldSkills</h2><p>Estou me preparando para a modalidade Cloud Computing. Cada degrau do treino me deixa mais perto do pódio.</p>
-<ol class="road"><li><strong>🧱 Fundamentos</strong>Redes, Linux e os principais serviços da AWS.</li><li><strong>🏗️ Arquitetura</strong>Ambientes escaláveis, disponíveis e econômicos.</li><li><strong>🛠️ Pressão real</strong>Automação, segurança e solução de falhas contra o relógio.</li><li><strong>🥇 Ouro</strong>O objetivo que guia todo o treino.</li></ol>
-</section>
-<section class="page" id="projetos"><h2>Projetos</h2><div class="grid" id="projeto"></div></section>
-<section class="page" id="badges"><h2>Badges AWS</h2><div class="grid" id="badge"></div></section>
-<section class="page" id="fotos"><h2>Projetos de que participei</h2><div class="grid" id="foto"></div></section>
-<section class="page" id="contato"><h2>Vamos conversar</h2><p>Me chame em qualquer uma das redes.</p><div class="row" id="social"></div></section>
-</main>
-
+💻 C# | PHP | JS | CRUD &amp; MVC</p><p class="row"><a class="btn main" href="projetos.html">Ver projetos</a><a class="btn" href="contato.html">Falar comigo</a></p></div>
+<div class="orbit"><div class="ring"><b style="--a:0deg"><span>AWS</span></b><b style="--a:72deg"><span>C#</span></b><b style="--a:144deg"><span>PHP</span></b><b style="--a:216deg"><span>JS</span></b><b style="--a:288deg"><span>SQL</span></b></div><button id="medal" aria-label="Comemorar">🏆</button></div></div>
+<section><h2>Sobre mim</h2><p id="about">Estudante de tecnologia focado em nuvem e desenvolvimento web.</p><div class="row" id="skills"></div></section>
+<section><h2>Rumo ao ouro na WorldSkills</h2><p>Estou me preparando para a modalidade Cloud Computing.</p>
+<ol class="road"><li><b>🧱</b><strong>Fundamentos</strong>Redes, Linux e serviços da AWS.</li><li><b>🏗️</b><strong>Arquitetura</strong>Ambientes escaláveis, disponíveis e econômicos.</li><li><b>🛠️</b><strong>Pressão real</strong>Automação, segurança e falhas contra o relógio.</li><li><b>🥇</b><strong>Ouro</strong>O objetivo que guia todo o treino.</li></ol></section></main>
 <div id="bar" class="row" hidden><button class="btn main" id="add">Adicionar item</button><button class="btn" id="edit">Editar perfil</button><button class="btn" id="out">Sair</button></div>
 
 <dialog id="login"><form id="loginForm"><label>Seu e-mail de administrador<input name="email" type="email" required autocomplete="email"></label>
@@ -127,7 +48,7 @@ input,textarea,select{width:100%;margin-top:4px;padding:10px;background:var(--so
 <div class="row"><button class="btn main">Salvar perfil</button><button type="button" class="btn close">Cancelar</button></div></form></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
-<script src="app.js"></script>
-<script src="fx.js"></script>
+<script src="app.js?v=3"></script>
+<script src="fx.js?v=3"></script>
 </body>
 </html>

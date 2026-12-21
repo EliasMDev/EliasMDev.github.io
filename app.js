@@ -9,16 +9,25 @@ const safe = u => /^https:\/\//i.test(u || '') ? u : '';
 const link = (href, text, cls = 'btn') => el('a', { href, textContent: text, className: cls, target: '_blank', rel: 'noopener noreferrer' });
 let db, admin = false, profile = { skills: 'AWS, DevOps, C#, PHP, JavaScript, CRUD, MVC' }, editing = null;
 
+const ICONS = {
+  github: '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-4a3 3 0 0 0-1-2.500c3-.3 6-1.500 6-6.500a5 5 0 0 0-1.500-3.500 5 5 0 0 0 0-3.500s-1-.3-3.500 1.500a12 12 0 0 0-7 0C6.500 1.700 5.500 2 5.500 2a5 5 0 0 0 0 3.500A5 5 0 0 0 4 9c0 5 3 6.200 6 6.500a3 3 0 0 0-1 2.500v4"/>',
+  linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>',
+  instagram: '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500h.01"/>',
+  credly: '<circle cx="12" cy="8" r="6"/><path d="M8.500 13 7 22l5-3 5 3-1.500-9"/>'
+};
 const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('show')));
 
 function renderProfile() {
-  for (const k of ['name', 'headline', 'about']) if (profile[k]) $('#' + k).textContent = profile[k];
-  if (profile.name) { $('#brand').textContent = profile.name; document.title = profile.name + ' | DevOps AWS e Full Stack'; }
-  $('#skills').replaceChildren(...(profile.skills || '').split(',').filter(s => s.trim()).map(s => el('span', { textContent: s.trim() })));
+  for (const k of ['name', 'headline', 'about']) if (profile[k] && $('#' + k)) $('#' + k).textContent = profile[k];
+  $('#skills')?.replaceChildren(...(profile.skills || '').split(',').filter(s => s.trim()).map(s => el('span', { textContent: s.trim() })));
   const social = [['GitHub', 'github'], ['LinkedIn', 'linkedin'], ['Instagram', 'instagram'], ['Credly', 'credly']]
     .filter(([, k]) => safe(profile[k])).map(([t, k]) => link(profile[k], t));
   if (profile.email) social.push(el('a', { className: 'btn main', href: 'mailto:' + profile.email, textContent: 'Enviar e-mail' }));
-  $('#social').replaceChildren(...social);
+  $('#social')?.replaceChildren(...social);
+  $('#icons').replaceChildren(...Object.keys(ICONS).filter(k => safe(profile[k])).map(k => {
+    const n = link(profile[k], '', ''); n.title = k; n.setAttribute('aria-label', k);
+    n.innerHTML = '<svg viewBox="0 0 24 24">' + ICONS[k] + '</svg>'; return n;
+  }));
 }
 
 function card(item) {
@@ -45,6 +54,7 @@ async function load() {
 
 function renderItems(items, error) {
   for (const kind of ['projeto', 'badge', 'foto']) {
+    if (!$('#' + kind)) continue;
     const list = items.filter(x => x.kind === kind).map(card);
     $('#' + kind).replaceChildren(...(list.length ? list : [el('p', { className: 'empty', textContent: error ? 'Não foi possível carregar. Atualize a página.' : 'Em breve.' })]));
   }
@@ -56,6 +66,7 @@ const fileName = url => url && url.split('/midia/')[1];
 function openItem(item) {
   editing = item; const f = $('#itemForm'); f.reset();
   if (item) for (const k of ['kind', 'title', 'description', 'link', 'position']) f.elements[k].value = item[k] ?? '';
+  if (!item) f.elements.kind.value = document.body.dataset.kind;
   $('#itemDlg').showModal();
 }
 
@@ -103,7 +114,7 @@ $('#loginForm').onsubmit = async e => {
   e.preventDefault();
   if (!db) return;
   const { error } = await db.auth.signInWithOtp({ email: new FormData(e.target).get('email'),
-    options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
+    options: { shouldCreateUser: false, emailRedirectTo: location.origin + '/' } });
   $('#loginMsg').textContent = error ? 'Não foi possível enviar. Confira o e-mail ou aguarde alguns minutos.' : 'Link enviado. Abra seu e-mail neste aparelho.';
 };
 const askLogin = () => { if (location.hash === '#admin' && !admin) $('#login').showModal(); };
@@ -111,41 +122,11 @@ addEventListener('hashchange', askLogin);
 
 // Menu
 const menu = $('#menu'), nav = $('nav');
-menu.onclick = () => menu.setAttribute('aria-expanded', nav.classList.toggle('open'));
-nav.onclick = () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', false); };
-const spy = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
-}), { rootMargin: '-45% 0px -50%' });
-document.querySelectorAll('section, footer').forEach(s => spy.observe(s));
-
-// Rede de nós animada (nuvem) que reage ao mouse
-const cv = $('#net'), cx = cv.getContext('2d'), mouse = { x: -999, y: -999 };
-let dots = [];
-function size() {
-  cv.width = cv.clientWidth; cv.height = cv.clientHeight;
-  dots = Array.from({ length: Math.min(90, cv.width / 14) }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, vx: Math.random() - .5, vy: Math.random() - .5 }));
-}
-function line(a, b, max) {
-  const d = Math.hypot(a.x - b.x, a.y - b.y);
-  if (d > max) return;
-  cx.strokeStyle = `rgba(31,107,255,${1 - d / max})`; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
-}
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-function draw() {
-  cx.clearRect(0, 0, cv.width, cv.height); cx.fillStyle = '#8cc2ff';
-  dots.forEach((p, i) => {
-    p.x += p.vx * .6; p.y += p.vy * .6;
-    if (p.x < 0 || p.x > cv.width) p.vx *= -1;
-    if (p.y < 0 || p.y > cv.height) p.vy *= -1;
-    cx.fillRect(p.x - 1.5, p.y - 1.5, 3, 3);
-    for (const q of dots.slice(i + 1)) line(p, q, 120);
-    line(p, mouse, 200);
-  });
-  if (!still) requestAnimationFrame(draw);
-}
-addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
-addEventListener('resize', () => { size(); if (still) draw(); });
-size(); draw();
+const toggle = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
+menu.onclick = e => { e.stopPropagation(); toggle(!nav.classList.contains('open')); };
+addEventListener('click', e => { if (!nav.contains(e.target)) toggle(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+$('#edit').hidden = !$('#name');
 
 (async () => {
   renderProfile(); renderItems([]);
